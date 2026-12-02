@@ -2,7 +2,12 @@ package user
 
 import (
 	"ecommerce/domain"
+	userHandler "ecommerce/rest/handlers/user"
 )
+
+type Service interface {
+	userHandler.Service // embedding
+}
 
 type UserRepo interface {
 	Create(user domain.User) (*domain.User, error)
