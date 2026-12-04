@@ -14,7 +14,7 @@ func (h *Handler) GetProductById(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	product, err := h.productRepo.Get(pId)
+	product, err := h.svc.Get(pId)
 
 	if err != nil {
 		utils.SendError(w, http.StatusInternalServerError, "Internal server error")
