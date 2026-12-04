@@ -3,6 +3,7 @@ package cmd
 import (
 	"ecommerce/config"
 	"ecommerce/infra/db"
+	"ecommerce/product"
 	"ecommerce/repo"
 	"ecommerce/rest"
 	productHandler "ecommerce/rest/handlers/product"
@@ -36,10 +37,13 @@ func Serve() {
 
 	// domains
 	usrSvc := user.NewService(userRepo)
+	prdctSvc := product.NewService(productRepo)
 
+	// middlewares
 	middlewares := middleware.NewMiddleware(cnf)
 
-	productHandler := productHandler.NewHandler(middlewares, productRepo)
+	// handlers
+	productHandler := productHandler.NewHandler(middlewares, prdctSvc)
 	userHandler := userHandler.NewHandler(cnf, usrSvc)
 
 	server := rest.NewServer(cnf, productHandler, userHandler)
