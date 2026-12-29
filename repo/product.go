@@ -104,14 +104,14 @@ func (r *productRepo) Count() (int64, error) {
 		SELECT COUNT(*)
 		FROM products
 	`
-	var count int64
+	var count int
 	err := r.db.QueryRow(query).Scan(count)
 
 	if err != nil {
 		return 0, fmt.Errorf("failed to count products: %w", err)
 	}
 
-	return count, nil
+	return int64(count), nil
 }
 
 func (r *productRepo) Update(p domain.Product) (*domain.Product, error) {
