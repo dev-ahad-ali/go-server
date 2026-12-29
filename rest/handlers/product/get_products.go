@@ -1,23 +1,10 @@
 package product
 
 import (
-	"ecommerce/domain"
 	"ecommerce/utils"
 	"net/http"
 	"strconv"
 )
-
-type PaginatedData struct {
-	Data       []*domain.Product `json:"data"`
-	Pagination Pagination        `json:"pagination"`
-}
-
-type Pagination struct {
-	Page       int64 `json:"page"`
-	Limit      int64 `json:"limit"`
-	TotalItems int64 `json:"totalItems"`
-	TotalPages int64 `json:"totalPages"`
-}
 
 func (h *Handler) GetProducts(w http.ResponseWriter, r *http.Request) {
 	reqQuery := r.URL.Query()
@@ -37,28 +24,16 @@ func (h *Handler) GetProducts(w http.ResponseWriter, r *http.Request) {
 	}
 
 	products, err := h.svc.List(page, limit)
-
 	if err != nil {
 		utils.SendError(w, http.StatusInternalServerError, "Internal server error")
 		return
 	}
 
 	cnt, err := h.svc.Count()
-
 	if err != nil {
 		utils.SendError(w, http.StatusInternalServerError, "Internal server error")
 		return
 	}
 
-	paginatedData := PaginatedData{
-		Data: products,
-		Pagination: Pagination{
-			Page:       page,
-			Limit:      limit,
-			TotalItems: cnt,
-			TotalPages: cnt / limit,
-		},
-	}
-
-	utils.SendData(w, http.StatusOK, paginatedData)
+	utils.SendPage(w, products, page, limit, cnt)
 }
