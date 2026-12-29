@@ -20,8 +20,8 @@ func (svc *service) Get(productId int) (*domain.Product, error) {
 	return svc.prdctRepo.Get(productId)
 }
 
-func (svc *service) List() ([]*domain.Product, error) {
-	return svc.prdctRepo.List()
+func (svc *service) List(page, limit int64) ([]*domain.Product, error) {
+	return svc.prdctRepo.List(page, limit)
 }
 
 func (svc *service) Delete(productId int) error {
