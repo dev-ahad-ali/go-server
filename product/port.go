@@ -14,5 +14,6 @@ type ProductRepo interface {
 	Get(int) (*domain.Product, error)
 	List(page, limit int64) ([]*domain.Product, error)
 	Delete(int) error
+	Count() (int64, error)
 	Update(domain.Product) (*domain.Product, error)
 }

@@ -31,3 +31,7 @@ func (svc *service) Delete(productId int) error {
 func (svc *service) Update(product domain.Product) (*domain.Product, error) {
 	return svc.prdctRepo.Update(product)
 }
+
+func (svc *service) Count() (int64, error) {
+	return svc.prdctRepo.Count()
+}

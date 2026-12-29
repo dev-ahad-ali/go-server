@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"ecommerce/domain"
 	"ecommerce/product"
+	"fmt"
 
 	"github.com/jmoiron/sqlx"
 )
@@ -87,7 +88,7 @@ func (r *productRepo) List(page, limit int64) ([]*domain.Product, error) {
 			img_url
 		FROM products
 		LIMIT $1
-		OFFSET $2;
+		OFFSET $2
 	`
 	err := r.db.Select(&prdList, query, limit, offset)
 
@@ -96,6 +97,21 @@ func (r *productRepo) List(page, limit int64) ([]*domain.Product, error) {
 	}
 
 	return prdList, nil
+}
+
+func (r *productRepo) Count() (int64, error) {
+	query := `
+		SELECT COUNT(*)
+		FROM products
+	`
+	var count int64
+	err := r.db.QueryRow(query).Scan(count)
+
+	if err != nil {
+		return 0, fmt.Errorf("failed to count products: %w", err)
+	}
+
+	return count, nil
 }
 
 func (r *productRepo) Update(p domain.Product) (*domain.Product, error) {

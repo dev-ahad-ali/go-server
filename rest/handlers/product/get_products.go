@@ -41,6 +41,11 @@ func (h *Handler) GetProducts(w http.ResponseWriter, r *http.Request) {
 
 	cnt, err := h.svc.Count()
 
+	if err != nil {
+		utils.SendError(w, http.StatusInternalServerError, "Internal server error")
+		return
+	}
+
 	paginatedData := Pagination{
 		Data:       products,
 		Page:       page,
