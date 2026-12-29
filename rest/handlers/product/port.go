@@ -7,5 +7,6 @@ type Service interface {
 	Update(domain.Product) (*domain.Product, error)
 	Get(id int) (*domain.Product, error)
 	List(page, limit int64) ([]*domain.Product, error)
+	Count() (int64, error)
 	Delete(id int) error
 }
