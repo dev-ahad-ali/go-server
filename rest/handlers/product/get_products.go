@@ -7,12 +7,16 @@ import (
 	"strconv"
 )
 
-type Pagination struct {
+type PaginatedData struct {
 	Data       []*domain.Product `json:"data"`
-	Page       int64             `json:"page"`
-	Limit      int64             `json:"limit"`
-	TotalItems int64             `json:"totalItems"`
-	TotalPages int64             `json:"totalPages"`
+	Pagination Pagination        `json:"pagination"`
+}
+
+type Pagination struct {
+	Page       int64 `json:"page"`
+	Limit      int64 `json:"limit"`
+	TotalItems int64 `json:"totalItems"`
+	TotalPages int64 `json:"totalPages"`
 }
 
 func (h *Handler) GetProducts(w http.ResponseWriter, r *http.Request) {
@@ -46,12 +50,14 @@ func (h *Handler) GetProducts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	paginatedData := Pagination{
-		Data:       products,
-		Page:       page,
-		Limit:      limit,
-		TotalItems: cnt,
-		TotalPages: cnt / limit,
+	paginatedData := PaginatedData{
+		Data: products,
+		Pagination: Pagination{
+			Page:       page,
+			Limit:      limit,
+			TotalItems: cnt,
+			TotalPages: cnt / limit,
+		},
 	}
 
 	utils.SendData(w, http.StatusOK, paginatedData)
